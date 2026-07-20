@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zomato - Food Delivery & Dining</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body >
+
+    <header class="header-container" id="top">
+        <a href="zomato.html" class="logo">
+            <img src="./images/background/zomatologo1.jpg" alt="Zomato Logo">
+        </a>
+
+        <div class="search-box">
+            <img src="./images/ui/locationicon.svg" alt="loc">
+            <input placeholder="location" onkeyup="show1()" id="loca" class="inp" autocomplete="off">
+            <img src="./images/ui/downarrow.svg">
+            <span style="color: #e0e0e0; margin: 0 10px;">|</span>
+            <img src="./images/ui/search.svg" alt="search">
+            <input id="in" placeholder="Search for restaurant, cuisine or a dish" class="inpu" onclick="show()"
+                onkeyup="show()">
+        </div>
+
+        <div class="auth-links">
+            <a href="#" onclick="openModal('loginOverlay'); return false;">Log in</a>
+            <a href="#" onclick="openModal('signupOverlay'); return false;">Sign up</a>
+        </div>
+
+        <div class="cart-icon">
+            <div> <a href="#" onclick="openCart(); return false;">
+                    <img src="./images/ui/cart.svg" alt="Cart"></a></div>
+            <div><a href="#" onclick="openCart(); return false;" style="text-decoration: none;color: red;"> <span
+                        id="cartqty">0</span></a></div>
+        </div>
+    </header>
+
+    <div class="locationst" id="locations" style="display:none;">
+    </div>
+
+    <div id="dispay" style="background-color: white;">
+        <span id="restauid" style="font-size: 2rem;">Blue Dimond Restaurants</span>
+
+        <div class="container">
+            <div class="menu-item">
+                <div class="header-row">
+                    <span ID="SP0">Chowmein</span>
+                    <span ID="S0">150/-</span>
+                </div>
+                <div class="img-placeholder"><img id="img0" style="width:100%; height:100%;"></div>
+                <div class="controls">
+                    <button onclick="btnvaluedecrease(0)" id="btn0" class="btn-qty">-</button>
+                    <span id="spn0">0</span>
+                    <button onclick="btnvalueincrease(0)" id="bt0" class="btn-qty">+</button>
+                    <button onclick="addtocart(0)" id="add0" class="btn-qty"> <img src="./images/ui/cart.svg"
+                            alt="Cart"></button>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="header-row">
+                    <span ID="SP1">Mutton Biryani</span>
+                    <span ID="S1">450/-</span>
+                </div>
+                <div class="img-placeholder"><img id="img1" alt="Menu item image"></div>
+                <div class="controls">
+                    <button onclick="btnvaluedecrease(1)" id="btn1" class="btn-qty">-</button>
+                    <span id="spn1">0</span>
+                    <button onclick="btnvalueincrease(1)" id="bt1" class="btn-qty">+</button>
+                    <button onclick="addtocart(1)" id="add1" class="btn-qty"> <img src="./images/ui/cart.svg"
+                            alt="Cart"></button>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="header-row">
+                    <span ID="SP2">Chicken Biryani</span>
+                    <span ID="S2">550/-</span>
+                </div>
+                <div class="img-placeholder"><img id="img2" alt="Menu item image"></div>
+                <div class="controls">
+                    <button onclick="btnvaluedecrease(2)" id="btn2" class="btn-qty">-</button>
+                    <span id="spn2">0</span>
+                    <button onclick="btnvalueincrease(2)" id="bt2" class="btn-qty">+</button>
+                    <button onclick="addtocart(2)" id="add2" class="btn-qty"> <img src="./images/ui/cart.svg"
+                            alt="Cart"></button>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="header-row">
+                    <span ID="SP3">Allo Biryani</span>
+                    <span ID="S3">350/-</span>
+                </div>
+                <div class="img-placeholder"><img id="img3" alt="Menu item image"></div>
+                <div class="controls">
+                    <button onclick="btnvaluedecrease(3)" id="btn3" class="btn-qty">-</button>
+                    <span id="spn3">0</span>
+                    <button onclick="btnvalueincrease(3)" id="bt3" class="btn-qty">+</button>
+                    <button onclick="addtocart(3)" id="add3" class="btn-qty"> <img src="./images/ui/cart.svg"
+                            alt="Cart"></button>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="header-row">
+                    <span ID="SP4">Chowmein</span>
+                    <span ID="S4">150/-</span>
+                </div>
+                <div class="img-placeholder"><img id="img4" alt="Menu item image"></div>
+                <div class="controls">
+                    <button onclick="btnvaluedecrease(4)" id="btn4" class="btn-qty">-</button>
+                    <span id="spn4">0</span>
+                    <button onclick="btnvalueincrease(4)" id="bt4" class="btn-qty">+</button>
+                    <button onclick="addtocart(4)" id="add4" class="btn-qty"> <img src="./images/ui/cart.svg"
+                            alt="Cart"></button>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="header-row">
+                    <span ID="SP5">Chowmein</span>
+                    <span ID="S5">150/-</span>
+                </div>
+                <div class="img-placeholder"><img id="img5" alt="Menu item image"></div>
+                <div class="controls">
+                    <button onclick="btnvaluedecrease(5)" id="btn5" class="btn-qty">-</button>
+                    <span id="spn5">0</span>
+                    <button onclick="btnvalueincrease(5)" id="bt5" class="btn-qty">+</button>
+                    <button onclick="addtocart(5)" id="add5" class="btn-qty"> <img src="./images/ui/cart.svg"
+                            alt="Cart"></button>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="header-row">
+                    <span ID="SP6">Chowmein</span>
+                    <span ID="S6">150/-</span>
+                </div>
+                <div class="img-placeholder"><img id="img6" alt="Menu item image"></div>
+                <div class="controls">
+                    <button onclick="btnvaluedecrease(6)" id="btn6" class="btn-qty">-</button>
+                    <span id="spn6">0</span>
+                    <button onclick="btnvalueincrease(6)" id="bt6" class="btn-qty">+</button>
+                    <button onclick="addtocart(6)" id="add6" class="btn-qty"> <img src="./images/ui/cart.svg"
+                            alt="Cart"></button>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="header-row">
+                    <span ID="SP7">Chowmein</span>
+                    <span ID="S7">150/-</span>
+                </div>
+                <div class="img-placeholder"><img id="img7" alt="Menu item image"></div>
+                <div class="controls">
+                    <button onclick="btnvaluedecrease(7)" id="btn7" class="btn-qty">-</button>
+                    <span id="spn7">0</span>
+                    <button onclick="btnvalueincrease(7)" id="bt7" class="btn-qty">+</button>
+                    <button onclick="addtocart(7)" id="add7" class="btn-qty"> <img src="./images/ui/cart.svg"
+                            alt="Cart"></button>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="header-row">
+                    <span ID="SP8">Chowmein</span>
+                    <span ID="S8">150/-</span>
+                </div>
+                <div class="img-placeholder"><img id="img8" alt="Menu item image"></div>
+                <div class="controls">
+                    <button onclick="btnvaluedecrease(8)" id="btn8" class="btn-qty">-</button>
+                    <span id="spn8">0</span>
+                    <button onclick="btnvalueincrease(8)" id="bt8" class="btn-qty">+</button>
+                    <button onclick="addtocart(8)" id="add8" class="btn-qty"> <img src="./images/ui/cart.svg"
+                            alt="Cart"></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main>
+        <div class="breadcrumb-container">
+            <a href="index.html" class="anch_home">Home</a> /
+            <a href="index.html" class="anch_home">India</a> /
+            <span class="current-page">Jamshedpur</span>
+        </div>
+
+
+        <div class="option-list">
+            <div class="option-list-inner">
+                <div class="options" onclick="optionslist1(0,1,2)" style="color: red;border-bottom: 2px solid red;">
+                    <div class="circle"><img src="./images/ui/spoon.jpg" alt="Dining"></div><span
+                        class="option-text">Dining Out</span>
+                </div>
+                <div class="options" onclick="optionslist1(1,0,2)">
+                    <div class="circle"><img src="./images/ui/scooter.jpg" alt="Delivery"></div><span
+                        class="option-text">Delivery</span>
+                </div>
+                <div class="options" onclick="optionslist1(2,0,1)">
+                    <div class="circle"><img src="./images/ui/beer.jpg" alt="Nightlife"></div><span
+                        class="option-text">Nightlife</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="filt1">
+            <div class="filt"><button class="btn-filter"><img src="./images/ui/filter.svg"
+                        alt="Filters">Filters</button>
+                <button class="btn-filter">Pure Veg</button>
+                <button class="btn-filter">Cuisine <img src="./images/ui/downarrow1.svg" alt="Down Arrow"></button>
+            </div>
+        </div>
+
+        <div id="spanstyle2">
+            <div class="spanstyle" style="font-size: 2.8rem;"><span>Collections</span></div>
+            <div class="collections-subtitle">
+                <span>Explore curated lists of top restaurants, cafes, pubs, and bars in Jamshedpur, based on
+                    trends</span>
+                <span class="collections-link">All collections in Jamshedpur</span>
+            </div>
+            <div class="carousel-container">
+                <button class="arrow-btnle" alt="Previous" onclick="scrollSlider(-1,0)"><img alt="Previous"
+                        src="./images/ui/lessthan.jpg"></button>
+                <div class="main2" id="slider0">
+
+                    <a href=""><img alt="PLACE1" src="./images/background/PLACE1.JPG"></a>
+                    <a href=""><img alt="PLACE2" src="./images/background/PLACE2.JPG"></a>
+                    <a href=""><img alt="PLACE3" src="./images/background/PLACE3.JPG"></a>
+                    <a href=""><img alt="PLACE4" src="./images/background/PLACE4.JPG"></a>
+                    <a href=""><img alt="PLACE5" src="./images/background/PLACE5.JPG"></a>
+                    <a href=""><img alt="PLACE6" src="./images/background/PLACE6.JPG"></a>
+
+                </div>
+                <button class="arrow-btnri" alt="Next" onclick="scrollSlider(1,0)"><img
+                        src="./images/ui/greaterthan.svg" alt="Next"></button>
+            </div>
+        </div>
+
+        <div class="dishe">
+            <div class="spanstyle"><span>Inspiration for your first order</span></div>
+            <div class="carousel-container">
+                <button class="arrow-btnle" alt="Previous" onclick="scrollSlider(-1,1)"><img alt="Previous"
+                        src="./images/ui/lessthan.jpg"></button>
+                <div class="main1" id="slider1">
+
+                    <a href=""><img src="./images/food/briyani.jpg" alt="Biryani"></a>
+                    <a href=""><img src="./images/food/pizza.jpg" alt="Pizza"></a>
+                    <a href=""><img src="./images/food/cake.jpg" alt="Cake"></a>
+                    <a href=""><img src="./images/food/chickeen.jpg" alt="Chicken"></a>
+                    <a href=""><img src="./images/food/burger.jpg" alt="Burger"></a>
+                    <a href=""><img src="./images/food/roll.jpg" alt="Roll"></a>
+                    <a href=""><img src="./images/food/thali1.jpg" alt="Thali 1"></a>
+                    <a href=""><img src="./images/food/nortthali.jpg" alt="North Indian Thali"></a>
+                    <a href=""><img src="./images/food/thali2.jpg" alt="Thali 2"></a>
+                    <a href=""><img src="./images/food/momos.jpg" alt="Momos"></a>
+                    <a href=""><img src="./images/food/thali3.jpg" alt="Thali 3"></a>
+                    <a href=""><img src="./images/food/panner.jpg" alt="Paneer"></a>
+                    <a href=""><img src="./images/food/friedrice.jpg" alt="Fried Rice"></a>
+                    <a href=""><img src="./images/food/dosa.jpg" alt="Dosa"></a>
+
+                </div>
+                <button class="arrow-btnri" alt="Next" onclick="scrollSlider(1,1)"><img
+                        src="./images/ui/greaterthan.svg" alt="Next"></button>
+            </div>
+
+
+
+            <div class="spanstyle"><span>Top brands for you</span></div>
+            <div class="carousel-container">
+                <button class="arrow-btnle" alt="Previous" onclick="scrollSlider(-1,2)"><img
+                        src="./images/ui/lessthan.jpg" alt="Previous"></button>
+                <div class="main1" id="slider2">
+
+                    <a href=""><img src="./images/restaurants/dominos.jpg" alt="Dominos"></a>
+                    <a href=""><img src="./images/restaurants/kfc.jpg" alt="KFC"></a>
+                    <a href=""><img src="./images/restaurants/brotherschaap.jpg" alt="Brother's Chaap"></a>
+                    <a href=""><img src="./images/restaurants/bikange.jpg" alt="Bikange"></a>
+                    <a href=""><img src="./images/restaurants/novelty.jpg" alt="Novelty"></a>
+                    <a href=""><img src="./images/restaurants/gangour.jpg" alt="Gangour"></a>
+                    <a href=""><img src="./images/restaurants/burgersingh.jpg" alt="Burger Singh"></a>
+                    <a href=""><img src="./images/restaurants/pizzahut.jpg" alt="Pizza Hut"></a>
+                    <a href=""><img src="./images/restaurants/burgerking.jpg" alt="Burger King"></a>
+                    <a href=""><img src="./images/restaurants/aromamulti.jpg" alt="Aroma Multi-Cuisine"></a>
+                </div>
+                <button class="arrow-btnri" alt="Next" onclick="scrollSlider(1,2)"><img
+                        src="./images/ui/greaterthan.svg" alt="Next"></button>
+            </div>
+        </div>
+
+        <div class="spanstyle"><span>Food Delivery Restaurants in Jamshedpur</span></div>
+
+        <div class="food-items">
+            <div class="food-itemsover"><a href=""><img src="./images/background/zoom0.jpg" alt="Zoom 0"></a></div>
+            <div class="food-itemsover"><a href=""><img src="./images/background/zoom1.jpg" alt="Zoom 1"></a></div>
+            <div class="food-itemsover"><a href=""><img src="./images/background/zoom2.jpg" alt="Zoom 2"></a></div>
+        </div>
+
+        <div class="food-items">
+            <div class="food-itemsover"><a href=""><img src="./images/background/zoom3.jpg" alt="Zoom 3"></a></div>
+            <div class="food-itemsover"><a href=""><img src="./images/background/zoom4.jpg" alt="Zoom 4"></a></div>
+            <div class="food-itemsover"><a href=""><img src="./images/background/zoom5.jpg" alt="Zoom 5"></a></div>
+        </div>
+
+        <div class="food-items">
+            <div class="food-itemsover"><a href=""><img src="./images/background/zoom6.jpg" alt="Zoom 6"></a></div>
+            <div class="food-itemsover"><a href=""><img src="./images/background/zoom7.jpg" alt="Zoom 7"></a></div>
+            <div class="food-itemsover"><a href=""><img src="./images/background/zoom8.jpg" alt="Zoom 8"></a></div>
+        </div>
+
+
+    </main>
+
+    <footer>
+        <div class="footer-option1">
+            <div class="footer-option1-inner">
+                <div class="spanstyle1"><span>Explore options near me</span></div>
+                <div class="footer-option">
+                    <div><span> Popular cuisines near me</span></div><img src="./images/ui/downarrow.svg">
+                </div>
+                <div class="footer-option">
+                    <div><span> Popular restaurant types near me</span></div><img src="./images/ui/downarrow.svg">
+                </div>
+                <div class="footer-option">
+                    <div><span> Top restaurant chains</span></div><img src="./images/ui/downarrow.svg">
+                </div>
+                <div class="footer-option">
+                    <div><span> Cities we deliver to</span></div><img src="./images/ui/downarrow.svg">
+                </div>
+                <div class="footer-option">
+                    <div><span> Popular Dishes Near Me</span></div><img src="./images/ui/downarrow.svg">
+                </div>
+            </div>
+        </div>
+
+        <div class="footer1">
+            <div class="footer1-inner">
+                <div><img src="./images/background/zomatologo1.jpg" alt="Zomato Logo" width="170px" height="40px"></div>
+                <div class="footer-buttons-group">
+                    <div> <button onclick="" class="footer-btn"><img class="flag-icon" src="./images/ui/indiaflag.jpg"
+                                alt="India flag">India<img src="./images/ui/downarrow1.svg" alt="dropdown"></button>
+                    </div>
+                    <div> <button onclick="" class="footer-btn"><img class="lang-icon" src="./images/ui/gloab.svg"
+                                alt="globe">English<img src="./images/ui/downarrow1.svg" alt="dropdown"></button></div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-container">
+            <div class="footer-container-inner">
+                <div class="footer-column">
+                    <h3 class="footer-heading">About Zomato</h3>
+                    <a href="#">Who We Are</a>
+                    <a href="#">Blog</a>
+                    <a href="#">Work With Us</a>
+                    <a href="#">Investor Relation</a>
+                    <a href="#">Report Fraud</a>
+                    <a href="#">Press Kit</a>
+                    <a href="#">Contact Us</a>
+                </div>
+
+                <div class="footer-column">
+                    <h3 class="footer-heading">Zomaverse</h3>
+                    <a href="#">Zomato</a>
+                    <a href="#">Blinkit</a>
+                    <a href="#">District</a>
+                    <a href="#">Feeding Relation</a>
+                    <a href="#">Hyperpure</a>
+                    <a href="#">Zomato Live</a>
+                    <a href="#">Zomaland</a>
+                    <a href="#">Weather Union</a>
+                </div>
+
+                <div class="footer-column">
+                    <h3 class="footer-heading">For Restaurants</h3>
+                    <a href="#">Partner With Us</a>
+                    <a href="#">Apps For You</a>
+                </div>
+
+                <div class="footer-column">
+                    <h3 class="footer-heading">Learn More</h3>
+                    <a href="#">Privacy</a>
+                    <a href="#">Security</a>
+                    <a href="#">Terms</a>
+                </div>
+
+                <div class="footer-column">
+                    <h3 class="footer-heading">Social links</h3>
+                    <div class="social-icons">
+                        <a href="https://in.linkedin.com/company/zomato" target="_blank"><img
+                                src="./images/ui/inicon.svg" alt="linkedin"></a>
+                        <a href="https://www.instagram.com/zomato/" target="_blank"><img src="./images/ui/instaicon.svg"
+                                alt="instagram"></a>
+                        <a href="https://x.com/zomato" target="_blank"><img src="./images/ui/twittericon.svg"
+                                alt="twitter"></a>
+                        <a href="https://www.youtube.com/zomato" target="_blank"><img src="./images/ui/youtubeicon.svg"
+                                alt="youtube"></a>
+                        <a href="https://www.facebook.com/zomato" target="_blank"><img
+                                src="./images/ui/facebookicon.svg" alt="facebook"></a>
+                    </div>
+                    <div class="store-buttons">
+                        <a href="https://apps.apple.com/in/app/zomato-food-delivery-dining/id434613896"
+                            target="_blank"><img src="./images/ui/applestore.jpg" alt="Apple Store"
+                                class="store-img"></a>
+                        <a href="https://play.google.com/store/apps/dev?id=7812834815367511165&hl=en_IN&pli=1&source_caller=ui&shortlink=iwz6g6kg&c=zomato_web_hp_android&pid=zomato_web_hp_android&deep_link_value=zomato%3A%2F%2Fhome&af_xp=social&af_force_deeplink=true"
+                            target="_blank"><img src="./images/ui/googlestore.jpg" alt="Google Play"
+                                class="store-img"></a>
+                    </div>
+                </div>
+
+                <div class="lower-text1">
+                    <hr>
+                    <span>By continuing past this page, you agree to our Terms of Service, Cookie Policy, Privacy Policy
+                        and
+                        Content Policies. All trademarks are properties of their respective owners. 2008-2026 © Zomato™
+                        Ltd.
+                        All rights reserved.</span>
+                </div>
+                <a href="#top">
+                    <div class="go-top"><img src="./images/ui/uparrow1.svg"></div>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+
+    <div class="modal-overlay" id="loginOverlay">
+        <div class="login-modal">
+            <a href="#" class="close-btn" onclick="closeModal('loginOverlay'); return false;">X</a>
+            <h2>Log in</h2>
+
+            <div class="input-group">
+                <div class="country-code">
+                    <img src="https://flagcdn.com/w20/in.png" width="20" alt="India">
+                    <span>+91</span>
+                </div>
+                <input type="text" id="username" class="phone-input" placeholder="Phone number">
+            </div>
+
+            <button class="btn-otp">Send OTP</button>
+
+            <div class="divider"><span>or</span></div>
+
+            <button class="social-btn">
+                <img src="https://cdn-icons-png.flaticon.com/512/732/732200.png" width="18"> Continue with Email
+            </button>
+
+            <button class="social-btn">
+                <img src="https://cdn-icons-png.flaticon.com/512/2991/2991148.png" width="18"> Sign in with Google
+            </button>
+
+            <div class="footer-text">
+                New to Zomato? <a href="#" onclick="switchModal('loginOverlay','signupOverlay'); return false;">Create
+                    account</a>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="modal-overlay" id="signupOverlay">
+        <div class="signup-modal">
+            <a href="#" class="close-btn" onclick="closeModal('signupOverlay'); return false;">X</a>
+            <h2>Sign up</h2>
+
+            <input type="text" id="fullName" class="input-box" placeholder="Full Name">
+            <input type="email" id="email" class="input-box" placeholder="Email">
+
+            <div class="terms-section">
+                <input type="checkbox" id="terms">
+                <span>
+                    I agree to Zomato's <a href="#">Terms of Service</a>,
+                    <a href="#">Privacy Policy</a> and <a href="#">Content Policies</a>
+                </span>
+            </div>
+
+            <button id="createBtn" class="btn-create">Create account</button>
+
+            <div class="divider"><span>or</span></div>
+
+            <button class="google-btn">
+                <img src="https://cdn-icons-png.flaticon.com/512/2991/2991148.png" width="18"> Sign in with Google
+            </button>
+
+            <div class="footer-text">
+                Already have an account? <a href="#"
+                    onclick="switchModal('signupOverlay','loginOverlay'); return false;">Log in</a>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="modal-overlay" id="cartOverlay">
+        <div class="cart-modal">
+            <a href="#" class="close-btn" onclick="closeModal('cartOverlay'); return false;">X</a>
+            <h1 class="page-title">Your Orders</h1>
+
+            <div class="order-container">
+                <div class="order-header">
+                    <span>S NO</span>
+                    <span>Items</span>
+                    <span>Quantity</span>
+                    <span>Item Price</span>
+                    <span>Total</span>
+                </div>
+
+                <div id="orderBody"></div>
+            </div>
+
+            <div class="btn"><button onclick="submitorder()">Place Order</button></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
